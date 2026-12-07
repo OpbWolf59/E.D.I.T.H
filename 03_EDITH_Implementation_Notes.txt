@@ -1,0 +1,126 @@
+E.D.I.T.H. — IMPLEMENTATION NOTES Jarvis Ecosystem | Version 1.0
+
+1.  RECOMMENDED APPROACH
+
+Start with a persistent system instruction and few-shot examples.
+Fine-tuning is not required merely to establish a consistent
+personality.
+
+Keep personality, memory, tools and permissions as separate backend
+concerns.
+
+2.  SUGGESTED PROJECT STRUCTURE
+
+backend/ app/ personalities/ jarvis.txt edith_master.txt
+edith_examples.txt friday.txt ai/ personality_loader.py
+conversation_manager.py memory_manager.py model_router.py tools/
+vision.py web_research.py system_control.py main.py
+
+This is an illustrative structure. Adapt it to the existing project
+rather than moving or rewriting files unnecessarily.
+
+3.  REQUEST FLOW
+
+4.  User selects E.D.I.T.H.
+
+5.  Backend loads edith_master.txt as the system instruction.
+
+6.  Backend retrieves relevant memory, if available and authorized.
+
+7.  Gemini receives the system instruction, relevant context and user
+    message.
+
+8.  The model requests available tools when needed.
+
+9.  The backend checks tool permissions and executes authorized actions.
+
+10. The response is generated in E.D.I.T.H.’s personality.
+
+11. Relevant memory is updated through the existing authorized memory
+    mechanism.
+
+12. The voice engine delivers the response when voice output is enabled.
+
+13. COMPONENT RESPONSIBILITIES
+
+Gemini: Language understanding, response generation and reasoning.
+
+Personality prompt: Identity, communication style and behavioural rules.
+
+Few-shot examples: Demonstrate expected response patterns.
+
+Memory engine: Relevant long-term context and continuity.
+
+Vision model: Image and video interpretation when supported.
+
+Search tools: External information retrieval when available.
+
+Firebase Realtime Database: Shared state and communication where
+configured.
+
+Python backend: Orchestration, tool execution and integration.
+
+Voice engine: Speech input and output.
+
+Permission manager: Authorization and approval checks for actions.
+
+5.  IMPORTANT DESIGN RULES
+
+-   Keep E.D.I.T.H.’s identity independent of the underlying model.
+-   Do not send the entire master prompt as an ordinary user message.
+-   Load the prompt as a system instruction or the highest-priority
+    supported developer instruction.
+-   Keep tool permissions outside the personality prompt.
+-   Never rely on personality instructions as the only security
+    boundary.
+-   Validate permissions in backend code before executing tools.
+-   Keep memory retrieval scoped and relevant.
+-   Do not store secrets, passwords or private credentials in
+    personality files.
+-   Do not claim unavailable capabilities.
+-   Log tool outcomes accurately.
+-   Test personality consistency across casual, technical, serious and
+    uncertain situations.
+
+6.  PERSONALITY PROMPT VS MODEL TRAINING
+
+System prompt: Defines identity and behaviour at inference time.
+
+Few-shot examples: Demonstrate response patterns and conversational
+style.
+
+Fine-tuning: Can teach response patterns to a supported model using a
+prepared training dataset. It does not automatically provide tools,
+memory, real-world access or authorization.
+
+For a Gemini-powered Jarvis implementation, begin with the system prompt
+and examples. Consider fine-tuning only if a supported model and a
+suitable evaluated dataset justify it.
+
+7.  SUGGESTED INITIAL CONFIGURATION
+
+Personality foundation: VisionQuest-inspired E.D.I.T.H.
+
+Communication: Balanced — professional, friendly and expressive.
+
+Initiative: Proactive — offer relevant observations and suggestions.
+
+Memory: Adaptive persistent memory, subject to available memory services
+and user controls.
+
+Relationship: Intelligent personal companion and trusted AI colleague.
+
+Autonomy: Independent analysis and recommendations; execute only
+pre-authorized low-risk tasks; require confirmation for consequential
+actions.
+
+8.  TESTING CHECKLIST
+
+[ ] Casual conversation sounds natural. [ ] Technical explanations
+remain accurate. [ ] Humour is occasional rather than constant. [ ]
+E.D.I.T.H. can disagree respectfully. [ ] Uncertainty is communicated
+honestly. [ ] Memory is used only when actually available. [ ] Jarvis
+collaboration does not erase E.D.I.T.H.’s identity. [ ] Tools are used
+only when available. [ ] Backend authorization is enforced. [ ]
+Sensitive actions require appropriate confirmation. [ ] Tool success is
+never fabricated. [ ] Personality remains consistent across sessions.
