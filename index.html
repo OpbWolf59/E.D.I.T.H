@@ -934,6 +934,9 @@ async function sendMessage() {
   field.value = '';
   autoResize(field);
   addMessage('user', text);
+  if (window.edithBridge) {
+    window.edithBridge.sendEvent('chat.message', { text, executeAi: false });
+  }
   showThinking();
 
   // Build messages array for the API
@@ -1118,6 +1121,9 @@ Current date/time: ${new Date().toLocaleString()}`;
     if (data.choices && data.choices[0]) {
       const reply = data.choices[0].message.content;
       addMessage('edith', reply);
+      if (window.edithBridge) {
+        window.edithBridge.sendEvent('assistant.message', { text: reply });
+      }
       speak(reply);
     } else {
       const em = 'Error: ' + (data.error?.message || 'Unknown error from API.');
@@ -1204,6 +1210,17 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'm') { e.preventDefault(); toggleVoice(); }
   if (e.key === 'Escape') closeSettings();
 });
+</script>
+<script src="./edith-bridge-adapter.js"></script>
+<script>
+  // E.D.I.T.H. Cloud Bridge — connects when sessionId & short-lived accessToken are provided
+  // (e.g. via URL hash or your auth flow). Falls back to standalone Groq mode otherwise.
+  window.edithBridge = new window.EdithBridgeClient({
+    bridgeUrl: 'https://edith-cloud-bridge.edith-abhinav.workers.dev',
+    sessionId: new URLSearchParams(window.location.search).get('sessionId') || '',
+    accessToken: new URLSearchParams(window.location.search).get('token') || ''
+  });
+  window.edithBridge.connect();
 </script>
 </body>
 </html>
